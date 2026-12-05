@@ -1,0 +1,59 @@
+# KlanSistemi ayarları
+# Banka ve kurma ücreti için Vault + ekonomi eklentisi gerekir (yoksa banka gizlenir).
+
+kurma-ucreti: 0
+
+# Seviyeler: xp = bu seviyeye gereken toplam XP, uye = en fazla üye, depo-satir = depo büyüklüğü (1-6 satır)
+seviyeler:
+  - {xp: 0,     uye: 5,  depo-satir: 1}
+  - {xp: 300,   uye: 8,  depo-satir: 2}
+  - {xp: 1000,  uye: 12, depo-satir: 3}
+  - {xp: 3000,  uye: 16, depo-satir: 4}
+  - {xp: 8000,  uye: 20, depo-satir: 5}
+  - {xp: 20000, uye: 30, depo-satir: 6}
+
+# Klan XP kaynakları
+xp:
+  mob: 1                 # üye bir mob öldürünce
+  oyuncu: 10             # üye başka klandan/klansız birini öldürünce (düşman klansa 2 katı)
+  cevrimici: 2           # her ... dakikada çevrimiçi üye başına
+  cevrimici-dakika: 10
+  bagis: true           # /klan xp <miktar>: oyuncu kendi XP puanını klana bağışlar
+  bagis-orani: 1.0      # 1 XP puanı = kaç klan XP'si
+
+# Klan sohbette ve TAB listesinde isminin önünde etiket
+# (TAB/chat eklentin varsa kapatıp PlaceholderAPI ile %klan_etiket_bosluklu% kullanabilirsin)
+sohbet-etiketi: true
+tab-etiketi: true
+
+# Kafa üstü etiket: isminin önünde [ETİKET], isim rengi bakanın gözüne göre değişir.
+# Her oyuncuya ayrı scoreboard verir; başka eklentinin scoreboard'u (sidebar vb.) olan oyunculara dokunmaz.
+# Renkler: green, aqua, red, white, yellow, gold, light_purple ...
+kafa-etiketi:
+  acik: true
+  renk-klan: green
+  renk-muttefik: aqua
+  renk-dusman: red
+  renk-notr: white
+
+# Görsel efektler
+efektler:
+  kurma-kutlamasi: true    # klan kurulunca klan renginde havai fişekler
+  seviye-efekti: true      # seviye atlayınca üyelerin etrafında parçacık sarmalı
+  savas-sinematigi: true   # savaş ilanında iki klana yazı, şimşek, ekran sarsıntısı, bossbar
+
+# Müttefikler birbirine vurabilsin mi
+muttefik-dost-atesi: false
+max-muttefik: 3
+
+davet-saniye: 120
+
+ev:
+  bekleme-saniye: 3      # ışınlanmadan önce kıpırdamadan bekleme
+  tekrar-saniye: 30      # iki ışınlanma arası
+
+# Klan isminde/etiketinde kullanılamayacak kelimeler
+yasak-kelimeler:
+  - admin
+  - yetkili
+  - owner

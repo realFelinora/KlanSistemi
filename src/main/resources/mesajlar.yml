@@ -1,0 +1,438 @@
+# KlanSistemi mesajları. Biçim: MiniMessage (https://docs.advntr.dev/minimessage/format.html)
+onek: "<gradient:#7f5cff:#3fc6ff><bold>Klan</bold></gradient> <dark_gray>»</dark_gray> "
+klan-onek: "<etiket> <dark_gray>»</dark_gray> "
+cizgi: "<dark_gray><strikethrough>                                                  "
+
+rutbe:
+  lider: "Lider"
+  yardimci: "Yardımcı"
+  kidemli: "Kıdemli"
+  uye: "Üye"
+
+izin:
+  davet: "Davet etme"
+  davet-aciklama: "Klana yeni oyuncu davet eder."
+  at: "Atma"
+  at-aciklama: "Kendinden düşük rütbelileri atar."
+  rutbe: "Rütbe verme"
+  rutbe-aciklama: "Kendinden düşüklere terfi/tenzil."
+  depo-al: "Depodan alma"
+  depo-al-aciklama: "Depodan eşya alabilir. (Koymak herkese açık)"
+  banka-cek: "Bankadan çekme"
+  banka-cek-aciklama: "Klan bankasından para çeker."
+  ev-ayarla: "Ev ayarlama"
+  ev-ayarla-aciklama: "Klan evinin yerini değiştirir."
+  ittifak: "İttifak ve savaş"
+  ittifak-aciklama: "İttifak ister/bozar, savaş ilan eder."
+  ayarlar: "Ayarlar"
+  ayarlar-aciklama: "Renk, dost ateşi, alım, açıklama."
+
+zaman:
+  az-once: "az önce"
+  dakika: "<n> dk önce"
+  saat: "<n> saat önce"
+  gun: "<n> gün önce"
+
+# ---------- duyurular ----------
+duyuru-kuruldu: "<white><oyuncu></white> <gray>yeni bir klan kurdu:</gray> <etiket> <white><isim>"
+duyuru-dagildi: "<etiket> <white><isim></white> <gray>klanı dağıldı."
+duyuru-ittifak: "<a> <gray>🤝</gray> <b> <gray>artık müttefik!"
+duyuru-savas: "<red><bold>⚔ SAVAŞ!</bold></red> <a> <gray>klanı</gray> <b> <gray>klanına savaş ilan etti!"
+savas-baslik: "<dark_red><bold>⚔ SAVAŞ! ⚔"
+savas-alt-orta: " <gray>vs</gray> "
+savas-bar: "<red><bold>⚔ SAVAŞ</bold></red> <a> <gray>vs</gray> <b>"
+duyuru-baris: "<green>☮</green> <a> <gray>klanı</gray> <b> <gray>ile savaşı bitirdi."
+kuruldu-alt: "<gray>Klanın kuruldu: <white><isim></white>  <dark_gray>• /klan"
+
+# ---------- klan ici ----------
+katildi: "<green>+ <white><oyuncu></white> klana katıldı!"
+ayrildi: "<yellow>- <white><oyuncu></white> klandan ayrıldı."
+atildi: "<red>- <white><oyuncu></white> klandan atıldı. <dark_gray>(<kim>)"
+atildin: "<red><white><isim></white> klanından atıldın."
+ayrildin: "<gray><white><isim></white> klanından ayrıldın."
+terfi: "<green>▲ <white><oyuncu></white> artık <gold><rutbe></gold>!"
+tenzil: "<yellow>▼ <white><oyuncu></white> artık <gray><rutbe></gray>."
+devredildi: "<gold>👑 Liderlik <white><kim></white> → <white><oyuncu></white> devredildi!"
+davet-gonderildi: "<gray><white><kim></white>, <white><oyuncu></white> adlı oyuncuyu davet etti."
+davet-reddedildi: "<gray><white><oyuncu></white> daveti reddetti."
+ev-ayarlandi: "<green>Klan evi <white><oyuncu></white> tarafından ayarlandı."
+banka-yatirdi: "<green>+ <white><oyuncu></white> bankaya <gold><para></gold> yatırdı. <dark_gray>(Kasa: <toplam>)"
+banka-cekti: "<yellow>- <white><oyuncu></white> bankadan <gold><para></gold> çekti. <dark_gray>(Kasa: <toplam>)"
+ittifak-gonderildi: "<gray><white><isim></white> klanına ittifak isteği gönderildi."
+ittifak-bozuldu: "<yellow><white><isim></white> ile ittifak bozuldu."
+dost-atesi-acildi: "<red>Dost ateşi <white><oyuncu></white> tarafından AÇILDI."
+dost-atesi-kapandi: "<green>Dost ateşi <white><oyuncu></white> tarafından kapatıldı."
+seviye-atladi-baslik: "<gradient:#7f5cff:#3fc6ff><bold>KLAN SEVİYE <seviye>!"
+seviye-atladi-alt: "<gray>Üye sınırı <white><uye></white> • Depo <white><depo></white> slot"
+xp-kazandin: "<gold>+<xp> Klan XP"
+xp-kazandin-dusman: "<red><bold>DÜŞMAN!</bold></red> <gold>+<xp> Klan XP <gray>(2x)"
+xp-kullanim: "<gray>Kullanım: <white>/klan xp <klan> <miktar|-miktar|sifirla>"
+bagis-kullanim: "<gray>Kullanım: <white>/klan xp <miktar|hepsi></white> <dark_gray>bağışla • <white>-miktar</white> geri çek • <white>sifirla</white> (lider)"
+xp-cek-yetmiyor: "<red>Klanda o kadar XP yok. <gray>(istenen <white><xp></white>, klanda <white><var></white>)"
+xp-cekti: "<yellow>✦ <white><oyuncu></white> klandan <gold><xp> XP</gold> çekti. <gray>(kalan <toplam>)"
+xp-sifirla-soru: "<red>Klanın <white><xp></white> XP'si sıfırlansın mı? <gray>(geri alınamaz)"
+xp-sifirlandi: "<red>✦ <white><oyuncu></white> klanın XP'sini sıfırladı."
+bagis-yetmiyor: "<red>Yeterli XP'n yok. <gray>(istenen <white><xp></white>, sende <white><var></white>)"
+bagis-xp-yok: "<red>Bağışlayacak XP'n yok."
+bagis-kapali: "<red>XP bağışı bu sunucuda kapalı."
+bagis-yapti: "<green>✦ <white><oyuncu></white> klana <gold><xp> XP</gold> bağışladı!"
+xp-cekildi: "<yellow><isim> klanının XP'si artık <white><toplam></white> <gray>(seviye <seviye>)"
+xp-verildi: "<green><isim> klanına <white><xp></white> XP verildi. <gray>(toplam <toplam>)"
+
+# ---------- davet ----------
+davet-geldi: "<etiket> <white><isim></white> <gray>klanından davet! <dark_gray>(<oyuncu>)"
+davet-katil: "<green><bold>[✔ KATIL]"
+davet-katil-ipucu: "<green><isim> klanına katıl"
+davet-red: "<red><bold>[✖ REDDET]"
+davet-reddettin: "<gray><isim> davetini reddettin."
+bekleyen-davet: "<gold>📨 <sayi> klan davetin var! <gray>/klan ile bak."
+ittifak-geldi: "<etiket> <white><isim></white> <gray>klanı ittifak istiyor!"
+ittifak-kabul-dugme: "<green><bold>[🤝 KABUL ET]"
+
+# ---------- sohbet ----------
+kc-bicim: "<etiket> <dark_aqua>[KS]</dark_aqua> <gray><rutbe></gray> <white><oyuncu></white><dark_gray>:</dark_gray> <aqua><mesaj>"
+ic-bicim: "<etiket> <light_purple>[İTTİFAK]</light_purple> <white><oyuncu></white><dark_gray>:</dark_gray> <light_purple><mesaj>"
+kc-acik: "<aqua>Klan sohbeti AÇIK: yazdıkların sadece klanına gider. <gray>Kapatmak için /kc"
+kc-kapali: "<gray>Klan sohbeti kapalı, normal sohbete döndün."
+ic-kullanim: "<gray>Kullanım: <white>/ic <mesaj>"
+etiket-ipucu: "<white><isim></white>\n<gray>Seviye <white><seviye></white> • <white><uye></white> üye"
+dost-atesi-kapali: "<green>🛡 Klan arkadaşına vuramazsın"
+
+# ---------- ev ----------
+ev-sayac: "<light_purple>✦ Klan evine ışınlanıyorsun: <white><saniye></white> <light_purple>✦ <dark_gray>(kıpırdama)"
+ev-isinlandi: "<green>Klan evine ışınlandın."
+ev-iptal: "<red>Işınlanma iptal edildi (hareket ettin ya da hasar aldın)."
+ev-yok: "<red>Klan evi ayarlanmamış. <gray>(Menü → Ev → Shift+Sağ tık)"
+ev-bekle: "<yellow><saniye> saniye sonra tekrar ışınlanabilirsin."
+
+# ---------- hatalar ----------
+izin-yok: "<red>Bunun için rütben yetmiyor."
+klanin-yok: "<red>Bir klanda değilsin. <gray>/klan ile kur ya da katıl."
+zaten-klanda: "<red>Zaten bir klandasın."
+o-zaten-klanda: "<red><oyuncu> zaten bir klanda."
+klan-yok: "<red>Böyle bir klan yok."
+klan-dolu: "<red>Klan dolu (<max> üye). <gray>Seviye atlayınca sınır artar."
+klan-kapali: "<red>Bu klan davetle alıyor."
+davet-gecersiz: "<red>Davetin süresi dolmuş."
+isim-gecersiz: "<red>Klan ismi 3-16 harf/rakam olmalı, boşluk olmadan."
+etiket-gecersiz: "<red>Etiket 2-5 harf/rakam olmalı."
+isim-alinmis: "<red>Bu isim ya da etiket alınmış."
+yasak-kelime: "<red>Bu isim kullanılamaz."
+para-yetmiyor: "<red>Paran yetmiyor (<para>)."
+oyuncu-cevrimdisi: "<red><oyuncu> çevrimiçi değil."
+lider-ayrilamaz: "<red>Lider ayrılamaz. Önce liderliği devret (Üyeler → oyuncu → Liderliği devret)."
+lider-dagitmali: "<red>Klanda tek sensin. Ayrılmak yerine klanı dağıtabilirsin."
+sadece-lider: "<red>Bunu sadece lider yapabilir."
+once-depoyu-bosalt: "<red>Klanı dağıtmadan önce depoyu boşalt."
+banka-sana-verildi: "<gold>Klan bankasındaki <para> sana verildi."
+banka-yok: "<red>Bu sunucuda para sistemi yok."
+banka-yetersiz: "<red>Bankada o kadar yok. <gray>(Kasa: <para>)"
+banka-bakiye: "<gray>Klan bankası: <gold><para>"
+sayi-gecersiz: "<red>Geçerli bir sayı yaz."
+zaten-muttefik: "<yellow><isim> zaten müttefikiniz."
+muttefik-limit: "<red>En fazla <max> müttefik olabilir."
+muttefik-degil: "<red>O klan müttefikiniz değil."
+depo-alma-izni-yok: "<red>Depodan alma iznin yok (koyabilirsin)."
+uye-degil: "<red><oyuncu> klanında değil."
+kendine-olmaz: "<red>Bunu kendine yapamazsın."
+aciklama-ayarlandi: "<green>Açıklama güncellendi."
+yenilendi: "<green>Ayarlar yenilendi."
+depo-baslik: "<etiket> <dark_gray>Klan Deposu"
+istem-sure-doldu: "<gray>Süre doldu."
+istem-iptal: "<gray>Vazgeçildi."
+
+# ---------- kullanim ----------
+kur-kullanim: "<gray>Kullanım: <white>/klan kur <isim> <etiket></white> <dark_gray>(ya da sadece /klan)"
+davet-kullanim: "<gray>Kullanım: <white>/klan davet <oyuncu>"
+ittifak-kullanim: "<gray>Kullanım: <white>/klan ittifak <klan></white> <dark_gray>• bozmak: /klan ittifak boz <klan>"
+dusman-kullanim: "<gray>Kullanım: <white>/klan dusman <klan></white> <dark_gray>(tekrar yazarsan barış)"
+
+bilgi:
+  - "<gray>Lider: <white><lider>"
+  - "<gray>Seviye: <white><seviye></white> <dark_gray>•</dark_gray> <gray>Üye: <white><uye>/<max></white> <dark_gray>(<cevrimici> çevrimiçi)"
+  - "<gray>Öldürme/Ölüm: <green><oldurme></green><dark_gray>/</dark_gray><red><olum>"
+  - "<gray>Müttefikler: <white><muttefik>"
+  - "<gray>Açıklama: <white><aciklama>"
+
+yardim:
+  - "<gradient:#7f5cff:#3fc6ff><bold>⚔ Klan Sistemi ⚔</bold></gradient>"
+  - "<white>/klan</white> <gray>- menü (her şey buradan!)"
+  - "<white>/klan kur <isim> <etiket></white> <gray>- klan kur"
+  - "<white>/klan xp <miktar|hepsi></white> <gray>- kendi XP'ni klana bağışla"
+  - "<white>/klan xp -<miktar></white> <gray>/</gray> <white>sifirla</white> <gray>- klandan XP çek / sıfırla (lider)"
+  - "<white>/klan davet <oyuncu></white> <gray>- davet et"
+  - "<white>/kc <mesaj></white> <gray>- klan sohbeti</gray> <dark_gray>(boş /kc = aç/kapa)"
+  - "<white>/ic <mesaj></white> <gray>- ittifak sohbeti"
+  - "<white>/klan ev</white> <gray>• <white>/klan depo</white> <gray>• <white>/klan banka yatir|cek <m>"
+  - "<white>/klan bilgi [klan]</white> <gray>• <white>/klan top</white>"
+yardim-yonetici:
+  - "<white>/klan yenile</white> <gray>- ayarları yenile"
+  - "<white>/klan xp <klan> <miktar></white> <gray>- [yönetici] bedava XP ver (-300 geri çeker, sifirla = 0)"
+
+# ---------- istemler ----------
+istem:
+  iptal-ipucu: "<dark_gray>Vazgeçmek için: iptal"
+  isim:
+    mesaj: "<gray>Klanının <white>ismini</white> yaz <dark_gray>(3-16 harf, boşluksuz, örn. KediOrdusu)"
+    baslik: "<gradient:#7f5cff:#3fc6ff><bold>Klan İsmi"
+    alt: "<gray>Sohbete klanının ismini yaz"
+  etiket:
+    mesaj: "<gray>Şimdi <white>etiketini</white> yaz <dark_gray>(2-5 harf, örn. KDİ) — isminin önünde [KDİ] diye görünür"
+    baslik: "<gradient:#7f5cff:#3fc6ff><bold>Klan Etiketi"
+    alt: "<gray>Sohbete 2-5 harflik etiket yaz"
+  davet:
+    mesaj: "<gray>Davet etmek istediğin oyuncunun <white>adını</white> yaz."
+    baslik: "<gradient:#7f5cff:#3fc6ff><bold>Davet"
+    alt: "<gray>Sohbete oyuncunun adını yaz"
+  banka-yatir:
+    mesaj: "<gray>Bankaya ne kadar <green>yatıracaksın</green>? <dark_gray>(örn. 5000)"
+    baslik: "<gold><bold>Bankaya Yatır"
+    alt: "<gray>Sohbete miktarı yaz"
+  banka-cek:
+    mesaj: "<gray>Bankadan ne kadar <yellow>çekeceksin</yellow>? <dark_gray>(örn. 5000)"
+    baslik: "<gold><bold>Bankadan Çek"
+    alt: "<gray>Sohbete miktarı yaz"
+  ittifak:
+    mesaj: "<gray>İttifak istediğin klanın <white>ismini ya da etiketini</white> yaz."
+    baslik: "<green><bold>İttifak"
+    alt: "<gray>Sohbete klan ismini yaz"
+  dusman:
+    mesaj: "<gray>Savaş ilan edeceğin klanın <white>ismini ya da etiketini</white> yaz. <red>Tüm sunucuya duyurulur!"
+    baslik: "<red><bold>Savaş İlanı"
+    alt: "<gray>Sohbete klan ismini yaz"
+  aciklama:
+    mesaj: "<gray>Klan <white>açıklamasını</white> yaz <dark_gray>(en fazla 60 harf)"
+    baslik: "<gradient:#7f5cff:#3fc6ff><bold>Açıklama"
+    alt: "<gray>Sohbete açıklamayı yaz"
+
+# ---------- menuler ----------
+menu:
+  geri: "<gray>« Geri"
+  kapat: "<red>Kapat"
+  ucretsiz: "ücretsiz"
+  cevrimici: "<green>● Çevrimiçi"
+  son-gorulme: "<gray>○ <zaman>"
+  durum-acik: "<green>Herkese açık"
+  durum-kapali: "<gray>Davetle"
+  ozet-aciklama: "<white><italic>\"<aciklama>\""
+  ozet:
+    - "<gray>👑 Lider: <white><lider>"
+    - "<gray>⭐ Seviye: <white><seviye>"
+    - "<gray>👥 Üye: <white><uye>/<max></white> <dark_gray>(<cevrimici> çevrimiçi)"
+    - "<gray>⚔ Öldürme: <green><oldurme></green> <dark_gray>•</dark_gray> <gray>Ölüm: <red><olum>"
+    - "<gray>📅 Kuruluş: <white><kurulus>"
+    - "<gray>🚪 Alım: <durum>"
+  ozet-banka: "<gray>💰 Banka: <gold><para>"
+  ozet-xp: "<cubuk> <gray><xp>/<hedef> XP"
+  ozet-max: "<gold>★ En yüksek seviye!"
+  senin-rutben: "<gray>Senin rütben: <gold><rutbe>"
+
+  klansiz-baslik: "<dark_gray>⚔ </dark_gray><gradient:#7f5cff:#3fc6ff><bold>Klanlar"
+  kur: "<green><bold>✦ Klan Kur"
+  kur-lore:
+    - "<gray>Kendi klanını kur, lider ol!"
+    - "<gray>Ücret: <white><ucret>"
+    - ""
+    - "<yellow>▶ Tıkla"
+  davetler: "<gold><bold>📨 Davetlerin <gray>(<sayi>)"
+  davetler-bos:
+    - "<dark_gray>Bekleyen davetin yok."
+  davetler-lore:
+    - "<gray>Seni bekleyen davetler var!"
+    - ""
+    - "<yellow>▶ Tıkla"
+  davetler-baslik: "<dark_gray>📨 </dark_gray><gold><bold>Davetlerin"
+  acik-klanlar: "<aqua><bold>🚪 Açık Klanlar <gray>(<sayi>)"
+  acik-klanlar-lore:
+    - "<gray>Davetsiz katılabileceğin klanlar."
+    - ""
+    - "<yellow>▶ Tıkla"
+  acik-baslik: "<dark_gray>🚪 </dark_gray><aqua><bold>Açık Klanlar"
+  liste-bos: "<gray>Burada kimse yok"
+  katil-lore:
+    - ""
+    - "<green>▶ Katılmak için tıkla"
+
+  klan-baslik: "<etiket> <white><isim>"
+  uyeler: "<aqua><bold>👥 Üyeler"
+  uyeler-lore:
+    - "<gray><white><uye>/<max></white> üye, <green><cevrimici></green> çevrimiçi"
+    - ""
+    - "<yellow>▶ Tıkla"
+  depo: "<light_purple><bold>📦 Klan Deposu"
+  depo-lore:
+    - "<gray>Ortak sandık: <white><boyut></white> slot"
+    - ""
+    - "<white>Sol tık</white> <dark_gray>»</dark_gray> <gray>aç"
+    - "<white>Sağ tık</white> <dark_gray>»</dark_gray> <gray>kim ne aldı/koydu"
+  depo-lore-koyma:
+    - "<gray>Ortak sandık: <white><boyut></white> slot"
+    - "<yellow>Sadece koyabilirsin (rütben)."
+    - ""
+    - "<white>Sol tık</white> <dark_gray>»</dark_gray> <gray>aç"
+    - "<white>Sağ tık</white> <dark_gray>»</dark_gray> <gray>kim ne aldı/koydu"
+  banka: "<gold><bold>💰 Banka: <white><para>"
+  banka-lore:
+    - "<white>Sol tık</white> <dark_gray>»</dark_gray> <green>yatır"
+    - "<white>Sağ tık</white> <dark_gray>»</dark_gray> <yellow>çek"
+  banka-lore-yatir:
+    - "<white>Sol tık</white> <dark_gray>»</dark_gray> <green>yatır"
+    - "<dark_gray>Çekmek için rütben yetmiyor."
+  banka-yok: "<gray>Banka kapalı"
+  banka-yok-lore:
+    - "<dark_gray>Sunucuda ekonomi (Vault) yok."
+  ev: "<red><bold>🏠 Klan Evi"
+  ev-lore:
+    - "<gray><dunya> <white><x> <y> <z>"
+    - ""
+    - "<white>Tık</white> <dark_gray>»</dark_gray> <gray>ışınlan"
+    - "<white>Shift + Sağ</white> <dark_gray>»</dark_gray> <gray>buraya taşı"
+  ev-lore-yok:
+    - "<gray>Henüz ayarlanmadı."
+    - ""
+    - "<white>Shift + Sağ</white> <dark_gray>»</dark_gray> <gray>buraya ayarla"
+  seviye: "<green><bold>⭐ Seviye <seviye>"
+  seviye-lore:
+    - "<gray>Seviyeler ve ödülleri."
+    - ""
+    - "<yellow>▶ Tıkla"
+  ittifak: "<blue><bold>🛡 İttifak & Savaş"
+  ittifak-lore:
+    - "<gray>Müttefik: <green><muttefik></green> <dark_gray>•</dark_gray> <gray>Düşman: <red><dusman>"
+    - ""
+    - "<yellow>▶ Tıkla"
+  ayarlar: "<gray><bold>⚙ Ayarlar"
+  ayarlar-lore:
+    - "<gray>Renk, dost ateşi, alım,"
+    - "<gray>açıklama, rütbe izinleri."
+    - ""
+    - "<yellow>▶ Tıkla"
+  siralama: "<aqua><bold>🏆 Klan Sıralaması"
+  siralama-lore:
+    - "<gray>En güçlü klanlar."
+    - ""
+    - "<yellow>▶ Tıkla"
+  ayril: "<red>🚪 Klandan Ayrıl"
+  ayril-lore:
+    - "<dark_gray>Onay istenir."
+  dagit: "<dark_red><bold>💥 Klanı Dağıt"
+  dagit-lore:
+    - "<dark_gray>Geri alınamaz! Onay istenir."
+    - "<dark_gray>Depo boş olmalı, banka sana kalır."
+
+  uyeler-baslik: "<etiket> <dark_gray>Üyeler"
+  uye-ad-on: "<green>● <white><oyuncu>"
+  uye-ad-off: "<dark_gray>○ <gray><oyuncu>"
+  uye-lore:
+    - "<gray>Rütbe: <gold><rutbe>"
+    - "<durum>"
+    - "<gray>Katıldı: <white><katilma>"
+    - "<gray>⚔ <green><oldurme></green> <dark_gray>/</dark_gray> <red><olum>"
+  uye-yonet-lore:
+    - ""
+    - "<yellow>▶ Yönetmek için tıkla"
+  davet-et: "<green><bold>✉ Davet Et"
+  davet-et-lore:
+    - "<gray>Klana birini davet et."
+    - ""
+    - "<yellow>▶ Tıkla"
+  uye-islem-baslik: "<dark_gray>Üye: </dark_gray><white><oyuncu>"
+  uye-islem-bilgi:
+    - "<gray>Rütbe: <gold><rutbe>"
+  terfi: "<green><bold>▲ Terfi: <gold><rutbe>"
+  tenzil: "<yellow><bold>▼ Tenzil: <gray><rutbe>"
+  at: "<red><bold>✖ <oyuncu> adlı oyuncuyu at"
+  devret: "<gold><bold>👑 Liderliği Devret"
+  devret-lore:
+    - "<gray>Sen Yardımcı olursun."
+
+  onay-baslik: "<dark_gray>Emin misin?"
+  evet: "<green><bold>✔ EVET"
+  hayir: "<red><bold>✖ HAYIR"
+  onay-ayril: "<yellow><isim> klanından ayrılıyorsun"
+  onay-dagit: "<red><bold><isim> klanı dağıtılacak!"
+  onay-at: "<red><oyuncu> klandan atılacak"
+  onay-devret: "<gold>Liderlik <oyuncu> adlı oyuncuya geçecek"
+  onay-ittifak-boz: "<yellow><isim> ile ittifak bozulacak"
+
+  seviye-baslik: "<dark_gray>⭐ </dark_gray><green><bold>Klan Seviyeleri"
+  sev-acik: "<green><bold>Seviye <seviye> ✔"
+  sev-kilitli: "<gray><bold>Seviye <seviye> 🔒"
+  sev-lore:
+    - "<gray>Gereken XP: <white><xp>"
+    - "<gray>Üye sınırı: <white><uye>"
+    - "<gray>Depo: <white><depo></white> slot"
+  xp-nasil: "<gold><bold>XP nasıl kazanılır?"
+  xp-nasil-lore:
+    - "<gray>Mob öldür: <green>+<mob>"
+    - "<gray>Oyuncu öldür: <green>+<oyuncu></green> <dark_gray>(düşman klan 2x)"
+    - "<gray>Çevrimiçi kal: <green>+<cevrimici></green> <dark_gray>/ <dakika> dk / üye"
+
+  ittifak-baslik: "<dark_gray>🛡 </dark_gray><blue><bold>İttifak & Savaş"
+  muttefikler: "<green><bold>🤝 Müttefikler →"
+  dusmanlar: "<red><bold>⚔ Düşmanlar →"
+  muttefik-boz-lore:
+    - ""
+    - "<red>▶ İttifakı bozmak için tıkla"
+  baris-lore:
+    - ""
+    - "<green>▶ Barış yapmak için tıkla"
+  ittifak-iste: "<green><bold>🤝 İttifak İste"
+  ittifak-iste-lore:
+    - "<gray>Bir klana ittifak teklif et."
+  savas-ilan: "<red><bold>⚔ Savaş İlan Et"
+  savas-ilan-lore:
+    - "<gray>Tüm sunucuya duyurulur."
+    - "<gray>Düşman öldürmek <green>2x XP</green> verir!"
+
+  ayarlar-baslik: "<dark_gray>⚙ </dark_gray><gray><bold>Klan Ayarları"
+  renk-baslik: "<white><bold>Etiket Rengi"
+  renk-lore:
+    - "<gray>Aşağıdan bir renk seç."
+  renk-sec:
+    - "<yellow>▶ Seç"
+  renk-secili:
+    - "<green>✔ Seçili"
+  dost-atesi-acik: "<red><bold>🔥 Dost Ateşi: AÇIK"
+  dost-atesi-kapali: "<green><bold>🛡 Dost Ateşi: KAPALI"
+  dost-atesi-lore:
+    - "<gray>Klan üyeleri birbirine vurabilsin mi?"
+    - ""
+    - "<yellow>▶ Değiştir"
+  alim-acik: "<green><bold>🚪 Alım: HERKESE AÇIK"
+  alim-kapali: "<gray><bold>🚪 Alım: DAVETLE"
+  alim-lore:
+    - "<gray>Açıksa davetsiz katılınabilir."
+    - ""
+    - "<yellow>▶ Değiştir"
+  aciklama: "<white><bold>✎ Açıklama"
+  aciklama-lore:
+    - "<gray>\"<aciklama>\""
+    - ""
+    - "<yellow>▶ Değiştir"
+  izinler: "<gold><bold>👑 Rütbe İzinleri"
+  izinler-lore:
+    - "<gray>Hangi rütbe ne yapabilir?"
+    - ""
+    - "<yellow>▶ Tıkla"
+  izinler-baslik: "<dark_gray>👑 </dark_gray><gold><bold>Rütbe İzinleri"
+  izinler-ust-lore:
+    - "<gray>Her satır bir rütbe."
+    - "<gray>Tıkla: izni aç/kapat."
+    - "<dark_gray>Lider her şeyi yapabilir."
+  izin-rutbe: "<gold><bold><rutbe> →"
+  izin-var: "<green>✔ <izin>"
+  izin-yok: "<red>✖ <gray><izin>"
+  izin-lore:
+    - "<gray><aciklama>"
+    - ""
+    - "<yellow>▶ Değiştir"
+  izin-sifirla: "<aqua>↺ Varsayılana döndür"
+
+  siralama-baslik: "<dark_gray>🏆 </dark_gray><aqua><bold>Klan Sıralaması"
+  sira: "<gold><bold>#<sira> "
+  senin-siran: "<gold>Klanının sırası: <white>#<sira>"
+
+  kayit-baslik: "<dark_gray>📜 </dark_gray><light_purple><bold>Depo Kaydı"
+  kayit-bos: "<gray>Henüz kayıt yok"
+  kayit-sayfa: "<light_purple>Sayfa <n>"

@@ -1,0 +1,22 @@
+name: KlanSistemi
+version: '${version}'
+main: dev.felinora.klansistemi.KlanSistemi
+api-version: '1.20'
+author: realFelinora
+softdepend: [Vault, PlaceholderAPI]
+description: Menülü klan sistemi - rütbe izinleri, depo + kayıt, banka, ev, seviye, ittifak/savaş. Chunk sahiplenme yok.
+commands:
+  klan:
+    description: Klan menüsü ve komutları
+    usage: /klan [alt komut]
+    aliases: [clan]
+  kc:
+    description: Klan sohbeti (/kc mesaj) - boş yazarsan aç/kapa
+    aliases: [klansohbet]
+  ic:
+    description: İttifak sohbeti
+    aliases: [ittifaksohbet]
+permissions:
+  klansistemi.yonetici:
+    description: /klan yenile, /klan xp <klan> <miktar>, ev beklemesine takılmaz
+    default: op
