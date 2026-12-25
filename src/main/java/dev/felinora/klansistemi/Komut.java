@@ -162,6 +162,18 @@ final class Komut implements TabExecutor {
                 if (a.length < 2) ms.gonder(p, "dusman-kullanim");
                 else pl.dusmanIlan(p, a[1]);
             }
+            case "kale", "castle", "claim" -> {
+                Klan kl = pl.veri.klanOf(p.getUniqueId());
+                String is = a.length > 1 ? a[1].toLowerCase(Locale.forLanguageTag("tr")) : "";
+                if (kl == null) ms.gonder(p, "klanin-yok");
+                else if (!pl.kale.acikMi()) ms.gonder(p, "kale-kapali");
+                else switch (is) {
+                    case "kur" -> pl.kale.kur(p);
+                    case "sinir", "sınır" -> pl.kale.sinirGoster(p);
+                    case "kaldir", "kaldır" -> pl.kale.kaldirSor(p);
+                    default -> Menu.kale(pl, p, kl);
+                }
+            }
             case "top", "sirala", "sıralama", "siralama" -> Menu.siralama(pl, p);
             case "menu", "menü" -> Menu.merkez(pl, p);
             default -> yardim(p);
@@ -228,7 +240,7 @@ final class Komut implements TabExecutor {
         if (a.length == 1) {
             if (benim == null) o.addAll(List.of("kur", "katil", "bilgi", "top"));
             else o.addAll(List.of("davet", "uyeler", "at", "terfi", "tenzil", "devret", "ev", "evayarla", "depo",
-                    "banka", "sohbet", "ittifak", "dusman", "bilgi", "top", "ayril", "dagit"));
+                    "banka", "sohbet", "ittifak", "dusman", "kale", "bilgi", "top", "ayril", "dagit"));
             o.add("xp");
             if (c.hasPermission("klansistemi.yonetici")) o.add("yenile");
         } else if (a.length == 2) {
@@ -243,6 +255,7 @@ final class Komut implements TabExecutor {
                     for (Klan kl : pl.veri.klanlar.values()) if (kl != benim) o.add(kl.isim);
                     if (a[0].equalsIgnoreCase("ittifak")) o.add("boz");
                 }
+                case "kale" -> o.addAll(List.of("kur", "sinir", "kaldir"));
                 case "banka", "bank" -> o.addAll(List.of("yatir", "cek"));
                 default -> {
                 }

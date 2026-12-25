@@ -102,6 +102,11 @@ final class Veri {
         y.set("oldurme", k.oldurme);
         y.set("olum", k.olum);
         if (k.ev != null) y.set("ev", k.ev);
+        if (k.kale != null) y.set("kale.yer", k.kale);
+        y.set("kale.zaman", k.kaleZaman);
+        y.set("kale.kalkan", k.kalkanBitis);
+        y.set("kale.baskin", k.baskinBitis);
+        y.set("kale.yetki", k.kaleYetki.name());
         y.set("muttefikler", new ArrayList<>(k.muttefikler));
         y.set("dusmanlar", new ArrayList<>(k.dusmanlar));
         for (var e : k.izinler.entrySet())
@@ -152,6 +157,18 @@ final class Veri {
             k.ev = y.getLocation("ev"); // dunya yoksa null/hata
         } catch (RuntimeException e) {
             k.ev = null;
+        }
+        try {
+            k.kale = y.getLocation("kale.yer");
+        } catch (RuntimeException e) {
+            k.kale = null;
+        }
+        k.kaleZaman = y.getLong("kale.zaman");
+        k.kalkanBitis = y.getLong("kale.kalkan");
+        k.baskinBitis = y.getLong("kale.baskin");
+        try {
+            k.kaleYetki = Klan.Rutbe.valueOf(y.getString("kale.yetki", "LIDER"));
+        } catch (IllegalArgumentException ignored) {
         }
         k.muttefikler.addAll(y.getStringList("muttefikler"));
         k.dusmanlar.addAll(y.getStringList("dusmanlar"));

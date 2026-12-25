@@ -2,7 +2,7 @@
 
 Paper sunucuları için **Türkçe, menülü klan eklentisi**.
 Rütbeler ve yetkiler, ortak depo ve depo kaydı, klan bankası, klan evi, seviyeler, ittifak ve savaş. Her şey `/klan` menüsünden yönetilir.
-**Chunk sahiplenme yok:** klanlar arazi kapatmaz, harita herkese açık kalır.
+**Klan kalesi ve baskın:** her klan tek bir kale kurar, savaşta sancağı kıran kazanır. Sınırsız chunk sahiplenme yok, harita herkese açık kalır.
 
 **⬇️ İndir:** [GitHub Releases](../../releases)
 
@@ -29,6 +29,9 @@ Rütbeler ve yetkiler, ortak depo ve depo kaydı, klan bankası, klan evi, seviy
 - **XP bağışı:** `/klan xp 300` kendi XP puanından klana bağışlar. Lider `/klan xp -300` ile geri çekebilir
 - **İttifak:** iki klan da isteyince kurulur (en fazla 3). Müttefikler birbirine vuramaz, `/ic` ile ortak sohbet
 - **Savaş:** düşman ilan edince iki klana sinematik oynar: ekran kararır, şimşek çakar, **⚔ SAVAŞ! ⚔** yazısı ve 10 saniyelik bossbar. Düşman öldürmek **2 kat** klan XP verir
+- **Klan kalesi:** lider bir sancak diker, çevresi (24x24'ten 48x48'e, klan seviyesiyle büyür) korunur. Klan başına tek kale, spawn'a en az 500, diğer kalelere en az 100 blok uzakta; kalenin içinden yürümek serbest
+- **Baskın:** savaştaki düşman, kalenin lideri (ya da liderin seçtiği rütbe) oyundayken blok kırabilir, sandık açabilir, TNT patlatabilir. Baskın başladıktan sonra lider çıksa da kale 15 dakika açık kalır
+- **Sancak:** 20 vuruşta kırılır, kıran klan savaşı kazanır: klan XP'si ve bankadan pay. Kaybeden 24 saat kalkan alır. Savunanlar 3 gün girmezse koruma düşer
 - **Dost ateşi kapalı:** klan arkadaşına kılıç, ok ve zararlı iksirle vuramazsın (klan ayarından açılabilir)
 - **Klan sohbeti:** `/kc mesaj`, ya da sadece `/kc` yazıp sohbeti klan moduna al
 - **Sohbet ve TAB etiketi:** isminin önünde `[ETİKET]`; üstüne gelince klan bilgisi görünür
@@ -54,13 +57,16 @@ Rütbeler ve yetkiler, ortak depo ve depo kaydı, klan bankası, klan evi, seviy
 | `/klan xp -<miktar>` / `sifirla` | Klandan XP çek / sıfırla (lider) |
 | `/klan ittifak <klan>` / `ittifak boz <klan>` | İttifak iste / boz |
 | `/klan dusman <klan>` | Savaş ilan et (tekrar yazınca barış) |
+| `/klan kale` | Kale menüsü (kur, sınırı göster, savunma yetkisi, kaldır) |
+| `/klan kale kur / sinir / kaldir` | Aynısı komutla |
 | `/klan bilgi [klan]` / `/klan top` | Klan bilgisi / sıralama |
 | `/kc [mesaj]` | Klan sohbeti |
 | `/ic <mesaj>` | İttifak sohbeti |
 | `/klan yenile` | Ayarları yeniden yükle (yönetici) |
 | `/klan xp <klan> <miktar>` | Klana XP ver / al (yönetici) |
 
-`klansistemi.yonetici` (varsayılan OP): yönetici komutları, ev beklemesine takılmaz.
+`klansistemi.yonetici` (varsayılan OP): yönetici komutları, ev ve kale taşıma beklemesine takılmaz.
+`klansistemi.kale.gec` (varsayılan kapalı): bütün kalelerde korumayı yok sayar.
 
 ## PlaceholderAPI
 `%klan_etiket%`, `%klan_etiket_bosluklu%`, `%klan_etiket_duz%`, `%klan_isim%`, `%klan_rutbe%`, `%klan_seviye%`, `%klan_uye%`, `%klan_cevrimici%`, `%klan_oldurme%`, `%klan_banka%`
@@ -94,6 +100,14 @@ efektler:
   kurma-kutlamasi: true
   seviye-efekti: true
   savas-sinematigi: true
+kale:
+  acik: true               # false = kale özelliği tamamen kapalı
+  spawn-uzaklik: 500
+  bosluk: 100              # iki kale arası zorunlu boşluk
+  acilma: yetkili          # yetkili | herkes
+  baskin-dakika: 15
+  sancak-can: 20
+  # ... tamamı config.yml içinde
 muttefik-dost-atesi: false
 max-muttefik: 3
 ```
@@ -105,7 +119,7 @@ max-muttefik: 3
 ## Derleme
 ```sh
 ./gradlew build
-# çıktı: build/libs/KlanSistemi-1.0.0.jar
+# çıktı: build/libs/KlanSistemi-1.1.0.jar
 ```
 
 ## Lisans

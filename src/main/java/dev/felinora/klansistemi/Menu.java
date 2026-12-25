@@ -189,6 +189,9 @@ final class Menu implements InventoryHolder {
         bilgi.add(ms.oge("menu.senin-rutben", "rutbe", pl.rutbeAd(u.rutbe)));
         m.koy(4, oge(k.afis(), k.etiketBileseni().append(Component.text(" " + k.isim, NamedTextColor.WHITE)), bilgi), null);
 
+        if (pl.kale.acikMi())
+            m.koy(13, oge(Material.STONE_BRICKS, ms.oge("menu.kale"), ms.liste(k.kale == null ? "menu.kale-lore-yok" : "menu.kale-lore",
+                    "durum", k.kale == null ? "" : pl.kale.durumYazi(k))), t -> kale(pl, p, k));
         m.koy(19, oge(Material.PLAYER_HEAD, ms.oge("menu.uyeler"), ms.liste("menu.uyeler-lore",
                 "uye", k.uyeler.size(), "max", pl.maxUye(k), "cevrimici", pl.cevrimici(k).size())), t -> uyeler(pl, p, k));
         m.koy(21, oge(Material.ENDER_CHEST, ms.oge("menu.depo"), ms.liste(k.izinli(ben, Klan.Izin.DEPO_AL) ? "menu.depo-lore" : "menu.depo-lore-koyma",
@@ -241,6 +244,39 @@ final class Menu implements InventoryHolder {
         if (u.rutbe == Klan.Rutbe.LIDER)
             m.koy(53, oge(Material.TNT, ms.oge("menu.dagit"), ms.liste("menu.dagit-lore")),
                     t -> onay(pl, p, k, ms.c("menu.onay-dagit", "isim", k.isim), () -> pl.dagit(p), () -> klanMenu(pl, p, k)));
+        m.dolgu();
+        m.ac();
+    }
+
+    // ---------- kale ----------
+
+    static void kale(KlanSistemi pl, Player p, Klan k) {
+        Mesaj ms = pl.mesaj;
+        boolean lider = k.uyeler.get(p.getUniqueId()).rutbe == Klan.Rutbe.LIDER;
+        Menu m = new Menu(pl, p, k, 27, ms.c("menu.kale-baslik", "etiket", k.etiketBileseni()));
+        var c = pl.getConfig();
+        m.koy(4, oge(Material.BOOK, ms.oge("menu.kale-nasil"), ms.liste("menu.kale-nasil-lore",
+                "can", c.getInt("kale.sancak-can", 20), "dakika", c.getInt("kale.baskin-dakika", 15),
+                "gun", c.getInt("kale.dusme-gun", 3), "saat", c.getInt("kale.kalkan-saat", 24))), null);
+        if (k.kale == null) {
+            m.koy(13, oge(k.afis(), ms.oge("menu.kale-kur"), ms.liste("menu.kale-kur-lore", "boyut", pl.kale.boyut(k),
+                    "spawn", c.getInt("kale.spawn-uzaklik", 500), "bosluk", c.getInt("kale.bosluk", 100))), t -> {
+                p.closeInventory();
+                pl.kale.kur(p);
+            });
+        } else {
+            m.koy(11, oge(k.afis(), ms.oge("menu.kale-bilgi"), ms.liste("menu.kale-bilgi-lore", "durum", pl.kale.durumYazi(k),
+                    "boyut", pl.kale.boyut(k), "x", k.kale.getBlockX(), "y", k.kale.getBlockY(), "z", k.kale.getBlockZ())), t -> {
+                p.closeInventory();
+                pl.kale.sinirGoster(p);
+            });
+            m.koy(13, oge(Material.GOLDEN_HELMET, ms.oge("menu.kale-yetki", "rutbe", pl.rutbeAd(k.kaleYetki)), ms.liste("menu.kale-yetki-lore")), t -> {
+                pl.kale.yetkiDegistir(p, k);
+                kale(pl, p, k);
+            });
+            if (lider) m.koy(15, oge(Material.BARRIER, ms.oge("menu.kale-kaldir"), ms.liste("menu.kale-kaldir-lore")), t -> pl.kale.kaldirSor(p));
+        }
+        m.koy(18, oge(Material.ARROW, ms.oge("menu.geri"), null), t -> klanMenu(pl, p, k));
         m.dolgu();
         m.ac();
     }

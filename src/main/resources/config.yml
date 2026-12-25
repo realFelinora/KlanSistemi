@@ -42,6 +42,25 @@ efektler:
   seviye-efekti: true      # seviye atlayınca üyelerin etrafında parçacık sarmalı
   savas-sinematigi: true   # savaş ilanında iki klana yazı, şimşek, ekran sarsıntısı, bossbar
 
+# Klan kalesi: lider bir sancak diker, çevresi korunur. Klan başına TEK kale, yürümek herkese serbest.
+# Savaştaki düşman klan, savunan taraf oyundayken kaleyi kırabilir. Sancağı kıran savaşı kazanır.
+kale:
+  acik: true               # false = kale özelliği tamamen kapalı
+  dunyalar: []             # boş = bütün normal dünyalar (Nether/End hariç)
+  boyut: 24                # 1. seviyede kenar uzunluğu (blok)
+  seviye-basina: 5         # her klan seviyesinde kenar bu kadar uzar
+  en-buyuk: 48             # kenar en fazla bu kadar olur
+  spawn-uzaklik: 500       # spawn'a bundan yakına kurulamaz
+  bosluk: 100              # iki kale arasında kalması zorunlu boşluk (spawn'ın etrafı kapatılamasın)
+  acilma: yetkili          # savaşta kale kim oyundayken açılır: yetkili (lider + liderin seçtiği rütbe) | herkes (herhangi bir üye)
+  baskin-dakika: 15        # baskın başladıktan sonra savunanlar çıksa bile açık kalma süresi
+  dusme-gun: 3             # savunanlar bu kadar gün girmezse koruma düşer (0 = hiç düşmez)
+  sancak-can: 20           # sancağı kırmak için gereken vuruş
+  kalkan-saat: 24          # kaybeden klanın kalesi bu kadar saat dokunulmaz olur
+  banka-payi: 0.25         # kazanan, kaybedenin bankasından bu oranı alır
+  zafer-xp: 200            # kazanan klana XP
+  tasima-saat: 24          # kaleyi kaldırınca yenisini kurmak için bekleme
+
 # Müttefikler birbirine vurabilsin mi
 muttefik-dost-atesi: false
 max-muttefik: 3

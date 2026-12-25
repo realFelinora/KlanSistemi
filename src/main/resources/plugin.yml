@@ -4,7 +4,7 @@ main: dev.felinora.klansistemi.KlanSistemi
 api-version: '1.20'
 author: realFelinora
 softdepend: [Vault, PlaceholderAPI]
-description: Menülü klan sistemi - rütbe izinleri, depo + kayıt, banka, ev, seviye, ittifak/savaş. Chunk sahiplenme yok.
+description: Menülü klan sistemi - rütbe izinleri, depo + kayıt, banka, ev, seviye, ittifak/savaş, klan kalesi ve baskın.
 commands:
   klan:
     description: Klan menüsü ve komutları
@@ -20,3 +20,6 @@ permissions:
   klansistemi.yonetici:
     description: /klan yenile, /klan xp <klan> <miktar>, ev beklemesine takılmaz
     default: op
+  klansistemi.kale.gec:
+    description: Bütün klan kalelerinde koruma olmadan işlem yapar
+    default: false

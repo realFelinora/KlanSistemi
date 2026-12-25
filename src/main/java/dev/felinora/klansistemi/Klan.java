@@ -87,6 +87,10 @@ final class Klan {
     double banka;
     long xp;
     Location ev;
+    Location kale;                        // sancagin blogu
+    long kaleZaman, kalkanBitis, baskinBitis;
+    Rutbe kaleYetki = Rutbe.LIDER;        // bu rutbe ve ustu oyundayken kale savasta acilir
+    long sancakDonus;                     // kaydedilmez: kirilan sancagin geri dikilme ani
     boolean acik;
     boolean dostAtesi;
     int oldurme, olum;

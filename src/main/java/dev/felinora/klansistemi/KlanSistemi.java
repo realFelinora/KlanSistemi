@@ -41,6 +41,7 @@ public final class KlanSistemi extends JavaPlugin implements Listener {
     Istem istem;
     IsimEtiketi isimEtiketi;
     Efekt efekt;
+    Kale kale;
     final Map<UUID, Map<String, Long>> davetler = new HashMap<>();
     final Map<String, Map<String, Long>> ittifakIstekleri = new HashMap<>();
     final Set<UUID> klanSohbeti = new HashSet<>();
@@ -57,10 +58,12 @@ public final class KlanSistemi extends JavaPlugin implements Listener {
         istem = new Istem(this);
         isimEtiketi = new IsimEtiketi(this);
         efekt = new Efekt(this);
+        kale = new Kale(this);
         var pm = getServer().getPluginManager();
         pm.registerEvents(this, this);
         pm.registerEvents(istem, this);
         pm.registerEvents(efekt, this);
+        pm.registerEvents(kale, this);
         pm.registerEvents(new Menu.Dinleyici(this), this);
         Komut k = new Komut(this);
         for (String c : List.of("klan", "kc", "ic")) {
@@ -86,6 +89,7 @@ public final class KlanSistemi extends JavaPlugin implements Listener {
             if (p.getOpenInventory().getTopInventory().getHolder() instanceof Menu || p.getOpenInventory().getTopInventory().getHolder() instanceof Menu.DepoHolder)
                 p.closeInventory();
         if (isimEtiketi != null) isimEtiketi.kapat();
+        if (kale != null) kale.kapat();
         if (veri != null) veri.hepsiniKaydet();
     }
 
@@ -503,6 +507,7 @@ public final class KlanSistemi extends JavaPlugin implements Listener {
             }
         eko.yatir(p, k.banka);
         if (k.banka > 0) mesaj.gonder(p, "banka-sana-verildi", "para", eko.bicim(k.banka));
+        kale.sok(k);
         List<UUID> uyeler = new ArrayList<>(k.uyeler.keySet());
         veri.sil(k);
         for (UUID u : uyeler) {
@@ -774,6 +779,7 @@ public final class KlanSistemi extends JavaPlugin implements Listener {
         }
         if (k.muttefikler.remove(o.id)) o.muttefikler.remove(k.id);
         k.dusmanlar.add(o.id);
+        kale.savasIlanEtti(k);
         k.kirli = o.kirli = true;
         efekt.savas(k, o);
         isimEtiketi.yenile();
