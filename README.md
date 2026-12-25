@@ -4,7 +4,7 @@ Paper sunucuları için **Türkçe, menülü klan eklentisi**.
 Rütbeler ve yetkiler, ortak depo ve depo kaydı, klan bankası, klan evi, seviyeler, ittifak ve savaş. Her şey `/klan` menüsünden yönetilir.
 **Klan kalesi ve baskın:** her klan tek bir kale kurar, savaşta sancağı kıran kazanır. Sınırsız chunk sahiplenme yok, harita herkese açık kalır.
 
-**⬇️ İndir:** [GitHub Releases](../../releases)
+**⬇️ İndir:** [CurseForge](https://www.curseforge.com/minecraft/bukkit-plugins/clans-klansistemi) · [GitHub Releases](../../releases)
 
 <p>
   <img src="docs/savas.jpg" alt="Savaş ilanı" height="260">
@@ -74,7 +74,7 @@ Rütbeler ve yetkiler, ortak depo ve depo kaydı, klan bankası, klan evi, seviy
 TAB veya sohbet eklentin varsa `config.yml` içinden `sohbet-etiketi` / `tab-etiketi` kapatıp bu etiketleri kullanabilirsin.
 
 ## Kurulum
-1. [Releases](../../releases) kısmından `KlanSistemi-x.x.x.jar` dosyasını indirin.
+1. [CurseForge](https://www.curseforge.com/minecraft/bukkit-plugins/clans-klansistemi) sayfasından ya da [Releases](../../releases) kısmından `KlanSistemi-x.x.x.jar` dosyasını indirin.
 2. Sunucunun `plugins` klasörüne atın ve sunucuyu yeniden başlatın.
 3. İsteğe bağlı: banka için **Vault** + bir ekonomi eklentisi, etiketler için **PlaceholderAPI**.
 
